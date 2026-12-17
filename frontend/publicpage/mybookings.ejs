@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="/publicpage/styles.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="page-header-inner">
+            <h1>My Bookings</h1>
+            <p class="page-subtitle">View upcoming trips and past travel history</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Upcoming Flights</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Flight</th>
+                            <th>Route</th>
+                            <th>Travel Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (!upcoming.length) { %>
+                            <tr><td colspan="7">No upcoming flights.</td></tr>
+                        <% } %>
+                        <% upcoming.forEach(b => { %>
+                            <tr>
+                                <td><strong><%= b.bookingId %></strong></td>
+                                <td><%= b.flight.flightNumber %></td>
+                                <td><%= b.flight.from %> - <%= b.flight.to %></td>
+                                <td><%= fmtDate(b.flight.departureTime) %></td>
+                                <td><%= fmtINR(b.amount) %></td>
+                                <td><span class="badge badge-confirmed"><%= b.status %></span></td>
+                                <td>
+                                    <a href="/api/bookings/<%= b._id %>" class="table-link">View Ticket</a>
+                                    <a href="/cancellation/<%= b._id %>" class="table-link danger">Cancel</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Past Flights</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Flight</th>
+                            <th>Route</th>
+                            <th>Travel Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (!past.length) { %>
+                            <tr><td colspan="5">No past flights.</td></tr>
+                        <% } %>
+                        <% past.forEach(b => {
+                            const label = b.status === "Confirmed" ? "Completed" : b.status;
+                        %>
+                            <tr>
+                                <td><strong><%= b.bookingId %></strong></td>
+                                <td><%= b.flight.flightNumber %></td>
+                                <td><%= b.flight.from %> - <%= b.flight.to %></td>
+                                <td><%= fmtDate(b.flight.departureTime) %></td>
+                                <td><span class="badge badge-<%= label.toLowerCase() %>"><%= label %></span></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Management</title>
+</head>
+<body>
+
+    <h1>Booking Management</h1>
+
+    <h2>Search Booking</h2>
+
+    <form>
+        <label for="bookingsearch">Booking ID or Passenger Name:</label>
+        <input type="search" id="bookingsearch">
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Filter Bookings</h2>
+
+    <form>
+        <label for="bookingstatus">Booking Status:</label>
+        <select id="bookingstatus">
+            <option>All</option>
+            <option>Confirmed</option>
+            <option>Pending</option>
+            <option>Cancelled</option>
+        </select>
+
+        <button type="submit">Apply Filter</button>
+    </form>
+
+    <h2>All Bookings</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Booking ID</th>
+            <th>Passenger</th>
+            <th>Flight Number</th>
+            <th>Route</th>
+            <th>Booking Date</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td>BK101</td>
+            <td>Rahul Sharma</td>
+            <td>AI202</td>
+            <td>Delhi - Mumbai</td>
+            <td>15 Dec 2026</td>
+            <td>₹4500</td>
+            <td>Confirmed</td>
+            <td>
+                <button type="button">View</button>
+                <button type="button">Cancel</button>
+            </td>
+        </tr>
+        <tr>
+            <td>BK102</td>
+            <td>Priya Singh</td>
+            <td>6E305</td>
+            <td>Delhi - Bangalore</td>
+            <td>15 Dec 2026</td>
+            <td>₹5200</td>
+            <td>Pending</td>
+            <td>
+                <button type="button">View</button>
+                <button type="button">Cancel</button>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

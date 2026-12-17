@@ -1,0 +1,11 @@
+export const renderDashboard = (req, res) => res.render("admin/dashboard");
+export const renderReports = (req, res) => res.render("admin/reportandanalysis");
+export const renderFlights = (req, res) => res.render("admin/flightmanagement");
+export const renderRoutes = (req, res) => res.render("admin/routesandairports");
+export const renderAircraft = (req, res) => res.render("admin/aircraftmanagement");
+export const renderSchedule = (req, res) => res.render("admin/shedule");
+export const renderPayment = (req, res) => res.render("admin/payment");
+export const renderNotifications = (req, res) => res.render("admin/notifications");
+export const renderBookings = (req, res) => res.render("admin/bookings");
+export const renderSeats = (req, res) => res.render("admin/seatmanagement");
+export const renderSettings = (req, res) => res.render("admin/settings");

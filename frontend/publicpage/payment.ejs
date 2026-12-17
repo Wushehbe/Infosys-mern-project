@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="page-header-inner">
+            <h1>Payment Details</h1>
+            <p class="page-subtitle">Review your fare and choose a payment method</p>
+        </div>
+    </header>
+
+    <main>
+    <section class="card">
+        <h2>Payment</h2>
+        <p>
+            <strong><%= booking.flight.flightNumber %></strong> —
+            <%= booking.flight.from %> to <%= booking.flight.to %> |
+            Passenger: <%= booking.passengerName %> |
+            Amount: <strong>₹<%= booking.amount.toLocaleString("en-IN") %></strong>
+        </p>
+
+        <form action="/payment/<%= booking._id %>" method="post" class="search-grid">
+            <div class="form-group">
+                <label for="payment">Payment Method</label>
+                <select id="payment" name="payment" required>
+                    <option>UPI</option>
+                    <option>Credit Card</option>
+                    <option>Debit Card</option>
+                    <option>Net Banking</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="submit">Pay ₹<%= booking.amount.toLocaleString("en-IN") %></button>
+            </div>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>

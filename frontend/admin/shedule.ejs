@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Schedule Management</title>
+</head>
+<body>
+
+    <h1>Schedule Management</h1>
+
+    <h2>Add Flight Schedule</h2>
+
+    <form>
+        <label for="flight">Flight Number:</label>
+        <input type="text" id="flight" required>
+        <br><br>
+
+        <label for="scheduledate">Date:</label>
+        <input type="date" id="scheduledate" required>
+        <br><br>
+
+        <label for="departuretime">Departure Time:</label>
+        <input type="time" id="departuretime" required>
+        <br><br>
+
+        <label for="arrivaltime">Arrival Time:</label>
+        <input type="time" id="arrivaltime" required>
+        <br><br>
+
+        <label for="scheduleStatus">Status:</label>
+        <select id="scheduleStatus">
+            <option>On Time</option>
+            <option>Delayed</option>
+            <option>Cancelled</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Add Schedule</button>
+    </form>
+
+    <h2>Flight Schedules</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Flight Number</th>
+            <th>Date</th>
+            <th>Departure</th>
+            <th>Arrival</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td>AI202</td>
+            <td>20 Dec 2026</td>
+            <td>10:30 AM</td>
+            <td>12:30 PM</td>
+            <td>On Time</td>
+            <td>
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

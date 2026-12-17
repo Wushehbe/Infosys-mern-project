@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="/publicpage/styles.css">
+    <style>
+        .welcome-banner { background: linear-gradient(90deg, var(--sky-light), #fff); border-left: 4px solid var(--sky-accent); }
+        .welcome-banner h2 { border: none; margin: 0 0 .35rem; padding: 0; font-size: 1.35rem; }
+        .welcome-banner p { margin: 0; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="card welcome-banner">
+    <h2>Welcome, <%= user ? user.name : "Passenger" %>!</h2>
+    <p>Book your flights and manage your travel with us.</p>
+</section>
+
+        <section class="card">
+            <h2>Quick Flight Search</h2>
+            <form action="/api/flights" method="get" class="form-grid">
+                <div class="form-group">
+                    <label for="from">From</label>
+                    <input type="text" id="from" name="from" placeholder="Departure city" required>
+                </div>
+                <div class="form-group">
+                    <label for="to">To</label>
+                    <input type="text" id="to" name="to" placeholder="Destination city" required>
+                </div>
+                <div class="form-group">
+                    <label for="departure">Departure Date</label>
+                    <input type="date" id="departure" name="departure" required>
+                </div>
+                <div class="form-group">
+                    <label for="return">Return Date</label>
+                    <input type="date" id="return" name="return">
+                </div>
+                <div class="form-group">
+                    <label for="passengers">Passengers</label>
+                    <input type="number" id="passengers" name="passengers" min="1" max="9" value="1">
+                </div>
+                <div class="form-group">
+                    <button type="submit">Search Flights</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>My Recent Bookings</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Booking ID</th><th>Flight</th><th>Route</th><th>Travel Date</th><th>Status</th></tr>
+                    </thead>
+                   <tbody>
+    <% if (!recentBookings.length) { %>
+        <tr><td colspan="5">No bookings yet. Search for a flight to get started.</td></tr>
+    <% } %>
+    <% recentBookings.forEach(b => { %>
+        <tr>
+            <td><strong><%= b.bookingId %></strong></td>
+            <td><%= b.flight.flightNumber %></td>
+            <td><%= b.flight.from %> - <%= b.flight.to %></td>
+            <td><%= fmtDate(b.flight.departureTime) %></td>
+            <td><span class="badge badge-<%= b.status.toLowerCase() %>"><%= b.status %></span></td>
+        </tr>
+    <% }) %>
+</tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+<script>
+    portalView.addEventListener("submit", e => {
+  const form = e.target;
+  e.preventDefault();
+
+  const msg = form.dataset.confirm;
+  if (msg && !confirm(msg)) return;
+
+  const action = form.getAttribute("action") || "/api/flights";
+  const method = (form.getAttribute("method") || "get").toLowerCase();
+  const data = new URLSearchParams(new FormData(form));
+
+  if (method === "get") {
+    loadPage(`${action}?${data}`);
+  } else {
+    loadPage(action, true, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: data
+    });
+  }
+});
+</script>
+</html>

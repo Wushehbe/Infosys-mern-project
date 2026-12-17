@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="stylesheet" href="/publicpage/styles.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="page-header-inner">
+            <h1>My Profile</h1>
+            <p class="page-subtitle">Keep your passenger details up to date</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Personal Information</h2>
+
+            <% if (message) { %>
+                <p><%= message %></p>
+            <% } %>
+
+            <form action="/api/profile" method="post" class="form-stack">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" value="<%= customer.name || '' %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="<%= customer.email || '' %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" value="<%= customer.phone || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="birthdate" name="birthdate" value="<%= customer.birthdate || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender">
+                        <% ["Male", "Female", "Other"].forEach(g => { %>
+                            <option value="<%= g %>" <%= customer.gender === g ? "selected" : "" %>><%= g %></option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="action-row">
+                    <button type="submit">Update Profile</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

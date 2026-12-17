@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports and Analysis</title>
+</head>
+<body>
+
+    <h1>Reports and Analysis</h1>
+
+    <h2>Generate Report</h2>
+
+    <form>
+        <label for="startdate">Start Date:</label>
+        <input type="date" id="startdate">
+
+        <label for="enddate">End Date:</label>
+        <input type="date" id="enddate">
+
+        <label for="reporttype">Report Type:</label>
+        <select id="reporttype">
+            <option>Booking Report</option>
+            <option>Revenue Report</option>
+            <option>Flight Report</option>
+            <option>Passenger Report</option>
+        </select>
+
+        <button type="submit">Generate Report</button>
+    </form>
+
+    <h2>Revenue Overview</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Total Revenue</th>
+            <th>Monthly Revenue</th>
+            <th>Pending Payments</th>
+            <th>Refunds</th>
+        </tr>
+        <tr>
+            <td>₹25,00,000</td>
+            <td>₹5,00,000</td>
+            <td>₹50,000</td>
+            <td>₹20,000</td>
+        </tr>
+    </table>
+
+    <h2>Popular Routes</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Route</th>
+            <th>Total Bookings</th>
+            <th>Revenue</th>
+        </tr>
+        <tr>
+            <td>Delhi - Mumbai</td>
+            <td>250</td>
+            <td>₹8,00,000</td>
+        </tr>
+        <tr>
+            <td>Delhi - Bangalore</td>
+            <td>180</td>
+            <td>₹6,00,000</td>
+        </tr>
+    </table>
+
+</body>
+</html>

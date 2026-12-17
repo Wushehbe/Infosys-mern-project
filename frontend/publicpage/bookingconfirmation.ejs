@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="page-header-inner">
+            <h1>Booking Confirmed!</h1>
+            <p class="page-subtitle">Your flight booking has been successfully completed.</p>
+        </div>
+    </header>
+     <main>
+    <section class="card welcome-banner">
+        <h2>Booking Confirmed!</h2>
+        <p>Your flight booking has been successfully completed.</p>
+    </section>
+
+    <section class="card">
+        <h2>Booking Information</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th><th>Flight</th><th>Passenger</th>
+                        <th>Route</th><th>Travel Date</th><th>Amount</th><th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong><%= booking.bookingId %></strong></td>
+                        <td><%= booking.flight.flightNumber %></td>
+                        <td><%= booking.passengerName %></td>
+                        <td><%= booking.flight.from %> - <%= booking.flight.to %></td>
+                        <td><%= fmtDate(booking.flight.departureTime) %></td>
+                        <td><%= fmtINR(booking.amount) %></td>
+                        <td><span class="badge badge-<%= booking.status.toLowerCase() %>"><%= booking.status %></span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="action-row no-print">
+        <a href="/api/bookings" class="btn">View My Bookings</a>
+        <button type="button" class="btn" onclick="window.print()">Print Ticket</button>
+    </div>
+</main>
+ 
+</body>
+</html>

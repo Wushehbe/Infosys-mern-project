@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Passenger | AirportCockpit</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --border: #cbd5e1;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 440px;
+            background-color: var(--surface);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .form-card h1 { font-size: 1.3rem; margin-bottom: 6px; }
+
+        .form-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .id-pill {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.78rem;
+            background-color: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* NEW: current picture preview */
+        .current-photo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 16px;
+            background-color: #e2e8f0;
+        }
+
+        .field { margin-bottom: 14px; }
+
+        .field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .field input {
+            width: 100%;
+            padding: 9px 12px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: #fff;
+            color: var(--text-main);
+        }
+
+        .field input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .actions { display: flex; gap: 10px; margin-top: 18px; }
+
+        .btn {
+            flex: 1;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .btn-save { background-color: var(--accent); color: #fff; }
+        .btn-save:hover { background-color: var(--accent-hover); }
+
+        .btn-cancel {
+            background-color: #f8fafc;
+            color: var(--text-main);
+            border-color: var(--border);
+        }
+        .btn-cancel:hover { background-color: #f1f5f9; }
+    </style>
+</head>
+<body>
+    <%
+        const addressValue = typeof passenger.address === "string"
+            ? passenger.address
+            : (passenger.address
+                ? [passenger.address.street, passenger.address.city, passenger.address.state, passenger.address.postalCode, passenger.address.country].filter(Boolean).join(", ")
+                : "");
+    %>
+
+    <div class="form-card">
+        <h1>Update Passenger</h1>
+        <p>Editing ID <span class="id-pill"><%= passenger._id %></span></p>
+
+        <!-- CHANGED: enctype added so the file is sent -->
+        <form action="/passengers/<%= passenger._id %>/update" method="post" enctype="multipart/form-data">
+
+            <!-- NEW: show the current picture -->
+            <% if (passenger.profilepicture) { %>
+                <img class="current-photo"
+                     src="/uploads/<%= passenger.profilepicture %>"
+                     alt="<%= passenger.username %>">
+            <% } %>
+
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" value="<%= passenger.username %>" required>
+            </div>
+
+            <div class="field">
+                <label for="email">Email (@gmail.com)</label>
+                <input id="email" type="email" name="email" value="<%= passenger.email %>" required pattern=".+@gmail\.com">
+            </div>
+
+            <div class="field">
+                <label for="telephone">Telephone (10 digits)</label>
+                <input id="telephone" type="tel" name="telephone" value="<%= passenger.telephone %>" pattern="[0-9]{10}" required>
+            </div>
+
+            <div class="field">
+                <label for="address">Address</label>
+                <input id="address" type="text" name="address" value="<%= addressValue %>" required>
+            </div>
+
+            <div class="field">
+                <label for="birthdate">Birthdate & Time</label>
+                <input id="birthdate" type="datetime-local" name="birthdate" value="<%= passenger.birthdate %>" required>
+            </div>
+
+            <!-- NEW: optional picture upload -->
+            <div class="field">
+                <label for="profilepicture">Profile Picture</label>
+                <input id="profilepicture" type="file" name="profilepicture" accept="image/*">
+                <div class="hint">Leave empty to keep the current picture.</div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-save">Save Changes</button>
+                <a href="/passengers" class="btn btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

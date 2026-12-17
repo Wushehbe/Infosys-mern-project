@@ -1,0 +1,179 @@
+/*const express=require('express')
+const app=express()
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
+const mongoose = require("mongoose");
+const customer=require("./models/customer.models");
+const { json } = require('stream/consumers');
+mongoose.connect("mongodb://127.0.0.1:27017/customer").then(() => console.log("mongodb connected"))
+app.use(express.json())
+app.use(express.urlencoded({extended:false}))//middleware used to get submit data
+app.use(express.static('frontend'))//for css file render
+app.listen(3000,()=>{console.log('successfully connected to port 3000')})
+app.set('view engine','ejs')//setup ejs
+app.set('views','./frontend')//default file will go to ejs so use this if custom name file for html etc.
+app.get("/register",(req,res)=>{res.render("register")})
+app.get("/admin",(req,res)=>{res.render("praccss")})
+app.get("/loginvalue",(req,res)=>{res.render("login")})
+app.get("/data",(req,res)=>{res.send("data")})
+app.get("/publicpage",(req,res)=>{res.render("rough")})
+app.post("/data",(req,res)=>{res.send(req.body)})
+app.post('/data', (req, res) => {
+  console.log('POST /data reached! req.is(text/html):', req.is('text/html'))
+  if (req.is('text/html')) {  return res.send('html supported')}
+  if (req.is('application/json')) { return res.json({ message: 'json supported', received: req.body })}
+  if (req.is('xml')) {return res.type('application/xml').send('<message>xml supported</message>') }
+  return res.status(400).send('not supported')
+})
+
+const uploadDir = path.join(__dirname, "uploads");
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, uploadDir),
+  filename: (req, file, cb) =>
+    cb(null, Date.now() + path.extname(file.originalname))
+});
+
+const upload = multer({ storage });
+
+app.post("/add", upload.single("profilepicture"), async (req, res) => {
+  try {
+    const { username, password, email, telephone, birthdate, address } = req.body;
+
+    if (!username || username.trim().toLowerCase() === "oi") {
+      return res.status(400).send("Invalid or reserved username.");
+    }
+
+    await customer.create({
+      username,
+      password,
+      email,
+      telephone,
+      birthdate,
+      address: { street: address || "" }
+    });
+
+    return res.redirect("/passengers");
+  } catch (err) {
+    console.error("Error adding passenger:", err);
+    return res.status(400).send("Failed to save passenger: " + err.message);
+  }
+});
+
+
+app.get("/passengers/:id/update", async (req, res) => {
+  try {
+    const passenger = await customer.findById(req.params.id);
+    if (!passenger) {
+      return res.status(404).send("Passenger not found");
+    }
+    return res.render("updatepassengers", { passenger });
+  } catch (err) {
+    console.error("Load update form error:", err);
+    return res.status(400).send("Invalid passenger ID");
+  }
+});
+
+app.post("/passengers/:id/update", async (req, res) => {
+  console.log("POST /passengers/:id/update hit:", req.params.id, req.body);
+  try {
+    const { username, email, telephone, birthdate, address } = req.body;
+
+    await customer.findByIdAndUpdate(
+      req.params.id,
+      {
+        username,
+        email,
+        telephone,
+        birthdate,
+        address: { street: address || "" }
+      },
+      { runValidators: true }
+    );
+
+    return res.redirect("/passengers");
+  } catch (err) {
+    console.error("Update passenger error:", err);
+    return res.status(400).send("Failed to update passenger: " + err.message);
+  }
+});
+
+app.post("/passengers/:id/delete", async (req, res) => {
+  try {
+    await customer.findByIdAndDelete(req.params.id);
+    return res.redirect("/passengers");
+  } catch (err) {
+    console.error("Delete passenger error:", err);
+    return res.status(400).send("Failed to delete passenger: " + err.message);
+  }
+});
+
+// If rendering EJS views (e.g., views/dashboard.ejs):
+app.get('/dashboard', (req, res) => {
+    res.render('dashboard');
+});
+
+app.get('/reportandanalysis', (req, res) => {
+    res.render('reportandanalysis');
+});
+
+app.get('/flightmanagement', (req, res) => {
+    res.render('flightmanagement');
+});
+
+
+app.get('/routesandairports', (req, res) => {
+    res.render('routesandairports');
+});
+
+app.get('/aircraftmanagement', (req, res) => {
+    res.render('aircraftmanagement');
+});
+
+app.get('/shedule', (req, res) => {
+    res.render('shedule'); // consider renaming route & file to '/schedule'
+});
+
+app.get('/payment', (req, res) => {
+    res.render('payment');
+});
+
+app.get('/notifications', (req, res) => {
+    res.render('notifications');
+});
+
+app.get('/bookings', (req, res) => {
+    res.render('bookings');
+});
+
+app.get('/seatmanagement', (req, res) => {
+    res.render('seatmanagement');
+});
+
+app.get('/settings', (req, res) => {
+    res.render('settings');
+});
+
+app.get('/passengers',async(req,res)=>{
+  const passengers=await customer.find();
+  res.render("passengers",{passengers})
+})
+
+app.post('/loginvalue', (req, res) => {
+  console.log('POST /loginvalue hit:', req.body);
+  const { username, password } = req.body;
+  const adminmessage=`welcome admin ${username}`;
+  const usermessage=`welcome user ${username}`;
+  if (username === 'oi' && password === 'oi23') {
+    return res.render('praccss',{adminmessage});
+    
+  }
+  else{
+    return res.render('rough',{usermessage})
+  }
+
+});*/

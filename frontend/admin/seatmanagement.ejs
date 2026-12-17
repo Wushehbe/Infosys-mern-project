@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seat Management</title>
+</head>
+<body>
+
+    <h1>Seat Management</h1>
+
+    <h2>Select Flight</h2>
+
+    <form>
+        <label for="flightnumber">Flight Number:</label>
+        <select id="flightnumber">
+            <option>AI202</option>
+            <option>6E305</option>
+            <option>UK801</option>
+        </select>
+
+        <button type="submit">View Seats</button>
+    </form>
+
+    <h2>Seat Overview</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Total Seats</th>
+            <th>Available Seats</th>
+            <th>Booked Seats</th>
+            <th>Reserved Seats</th>
+        </tr>
+        <tr>
+            <td>180</td>
+            <td>45</td>
+            <td>125</td>
+            <td>10</td>
+        </tr>
+    </table>
+
+    <h2>Seat Records</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Seat Number</th>
+            <th>Class</th>
+            <th>Passenger</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td>1A</td>
+            <td>Business</td>
+            <td>Rahul Sharma</td>
+            <td>Booked</td>
+            <td><button type="button">View</button></td>
+        </tr>
+        <tr>
+            <td>2A</td>
+            <td>Economy</td>
+            <td>-</td>
+            <td>Available</td>
+            <td><button type="button">Reserve</button></td>
+        </tr>
+    </table>
+
+</body>
+</html>

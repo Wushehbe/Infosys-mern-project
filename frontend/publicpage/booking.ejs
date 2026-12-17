@@ -1,0 +1,47 @@
+<main>
+    <section class="card">
+        <h2>Passenger Details</h2>
+        <p>
+            <strong><%= flight.flightNumber %></strong> — <%= flight.from %> to <%= flight.to %> |
+            <%= new Date(flight.departureTime).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) %> |
+            ₹<%= flight.price.toLocaleString("en-IN") %>
+        </p>
+
+        <% if (typeof message !== "undefined" && message) { %><p><%= message %></p><% } %>
+
+        <form action="/api/bookings" method="post" class="search-grid">
+            <input type="hidden" name="flightId" value="<%= typeof flightId !== 'undefined' ? flightId : (flight && flight._id) || '' %>" />
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" value="<%= customer.username || '' %>" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="<%= customer.email || '' %>" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" value="<%= customer.telephone || '' %>" required>
+            </div>
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender">
+                    <option>Male</option><option>Female</option><option>Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="seat">Preferred Seat</label>
+                <select id="seat" name="seat">
+                    <option>Window</option><option>Aisle</option><option>Middle</option><option>No Preference</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="submit">Continue to Payment</button>
+            </div>
+        </form>
+    </section>
+</main>

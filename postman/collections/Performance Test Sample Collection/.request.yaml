@@ -1,0 +1,8 @@
+$kind: http-request
+name: ""
+url: localhost:3000/data
+method: POST
+body:
+  type: html
+  content: <ht>html<h1>
+order: 1000

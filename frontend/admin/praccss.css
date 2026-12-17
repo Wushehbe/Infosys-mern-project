@@ -1,0 +1,190 @@
+:root {
+    --sidebar-bg: #0f172a;
+    --sidebar-hover: #1e293b;
+    --accent: #38bdf8;
+    --topbar-bg: #ffffff;
+    --workspace-bg: #f1f5f9;
+    --border-color: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--workspace-bg);
+    color: var(--text-main);
+    overflow: hidden; /* Prevents outer scrollbars; iframe handles scrolling */
+}
+
+/* Main App Grid */
+.app-layout {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    grid-template-rows: 60px 1fr;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    grid-row: 1 / -1;
+    background-color: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 0;
+    border-right: 1px solid #1e293b;
+    z-index: 10;
+}
+
+.sidebar-brand {
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    overflow-y: auto;
+    width: 100%;
+    align-items: center;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #1e293b;
+}
+
+.nav-item,
+.sidebar-brand a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-item:hover {
+    background-color: var(--sidebar-hover);
+    transform: translateY(-1px);
+}
+
+.nav-item.active {
+    background-color: rgba(56, 189, 248, 0.15);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Invert dark PNG icons so they appear crisp white on the dark sidebar */
+.sidebar img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    filter: brightness(0) invert(0.85);
+    transition: filter 0.2s ease;
+}
+
+.nav-item:hover img,
+.nav-item.active img {
+    filter: brightness(0) invert(1);
+}
+
+/* Topbar / Header */
+.topbar {
+    grid-column: 2;
+    background-color: var(--topbar-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.topbar-left,
+.topbar-right,
+.status-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    margin-right: 12px;
+}
+
+/* Status Badges */
+.badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.badge-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.badge-info {
+    background-color: #e0f2fe;
+    color: #075985;
+    border: 1px solid #bae6fd;
+}
+
+.badge-neutral {
+    background-color: #f1f5f9;
+    color: var(--text-muted);
+    border: 1px solid #e2e8f0;
+}
+
+.badge-live {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.user-profile {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    background-color: var(--workspace-bg);
+    border-radius: 8px;
+}
+
+/* Main Iframe Container */
+.content-area {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.content-area iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}

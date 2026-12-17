@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+</head>
+<body>
+
+    <h1>Notifications</h1>
+
+    <h2>Create Notification</h2>
+
+    <form>
+        <label for="notificationtitle">Notification Title:</label>
+        <input type="text" id="notificationtitle" required>
+        <br><br>
+
+        <label for="message">Message:</label>
+        <br>
+        <textarea id="message" rows="5" cols="40" required></textarea>
+        <br><br>
+
+        <label for="recipient">Send To:</label>
+        <select id="recipient">
+            <option>All Passengers</option>
+            <option>Selected Passenger</option>
+            <option>All Admins</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Send Notification</button>
+    </form>
+
+    <h2>Notification History</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Notification ID</th>
+            <th>Title</th>
+            <th>Message</th>
+            <th>Recipient</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>N101</td>
+            <td>Flight Delay</td>
+            <td>Your flight has been delayed.</td>
+            <td>Passengers of AI202</td>
+            <td>15 Dec 2026</td>
+            <td>Sent</td>
+        </tr>
+    </table>
+
+</body>
+</html>

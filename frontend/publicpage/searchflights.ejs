@@ -1,0 +1,46 @@
+                <input type="date" id="departure" name="departure"
+                       value="<%= query.departure || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <button type="submit">Search Flights</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Available Flights (<%= flights.length %>)</h2>
+
+            <% if (flights.length === 0) { %>
+                <p>No flights found. Try different cities or another date.</p>
+            <% } else { %>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Flight</th><th>Route</th><th>Departs</th>
+                            <th>Arrives</th><th>Class</th><th>Seats</th>
+                            <th>Fare</th><th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% flights.forEach(f => { %>
+                        <tr>
+                            <td><%= f.airline %><br><small><%= f.flightNumber %></small></td>
+                            <td><%= f.fromCode %> → <%= f.toCode %></td>
+                            <td><%= new Date(f.departureTime).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) %></td>
+                            <td><%= new Date(f.arrivalTime).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) %></td>
+                            <td><%= f.travelClass %></td>
+                            <td><%= f.seatsAvailable %></td>
+                            <td>₹<%= f.price.toLocaleString("en-IN") %></td>
+                            <td><a href="/api/flights/<%= f._id %>">Details</a></td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>

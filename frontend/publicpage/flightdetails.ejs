@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Details</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="page-header-inner">
+            <h1>Flight Details</h1>
+            <p class="page-subtitle">AI202 - Air India</p>
+        </div>
+    </header>
+
+    <%
+  const fmt = (d) => new Date(d).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
+  const day = (d) => new Date(d).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric" });
+  const mins = Math.round((new Date(flight.arrivalTime) - new Date(flight.departureTime)) / 60000);
+  const duration = Math.floor(mins / 60) + "h " + (mins % 60) + "m";
+%>
+<main>
+    <section class="card">
+        <h2><%= flight.airline %> · <%= flight.flightNumber %></h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>Departure</th><th>Arrival</th><th>Duration</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong><%= flight.from %> (<%= flight.fromCode %>)</strong><br><%= day(flight.departureTime) %>, <%= fmt(flight.departureTime) %></td>
+                        <td><strong><%= flight.to %> (<%= flight.toCode %>)</strong><br><%= day(flight.arrivalTime) %>, <%= fmt(flight.arrivalTime) %></td>
+                        <td><%= duration %></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Flight Information</h2>
+        <div class="info-grid">
+            <div class="info-box"><span class="label">Airline</span><span class="value"><%= flight.airline %></span></div>
+            <div class="info-box"><span class="label">Flight Number</span><span class="value"><%= flight.flightNumber %></span></div>
+            <div class="info-box"><span class="label">Travel Class</span><span class="value"><%= flight.travelClass %></span></div>
+            <div class="info-box"><span class="label">Available Seats</span><span class="value"><%= flight.seatsAvailable %></span></div>
+            <div class="info-box"><span class="label">Ticket Price</span><span class="value">₹<%= flight.price.toLocaleString("en-IN") %></span></div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Baggage Information</h2>
+        <ul class="baggage-list">
+            <li>Cabin baggage: <%= flight.cabinBaggageKg %> kg</li>
+            <li>Check-in baggage: <%= flight.checkinBaggageKg %> kg</li>
+        </ul>
+    </section>
+
+    <div class="action-row">
+        <% if (flight.seatsAvailable > 0) { %>
+            <a href="/api/bookings?flightId=<%= flight._id %>" class="btn">Continue to Booking</a>
+        <% } else { %>
+            <p>This flight is sold out.</p>
+        <% } %>
+        <a href="/api/flights" class="table-link">Back to search</a>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aircraft Management</title>
+</head>
+<body>
+
+    <h1>Aircraft Management</h1>
+
+    <h2>Add Aircraft</h2>
+
+    <form>
+        <label for="aircraftid">Aircraft ID:</label>
+        <input type="text" id="aircraftid" required>
+        <br><br>
+
+        <label for="model">Aircraft Model:</label>
+        <input type="text" id="model" placeholder="Example: Airbus A320" required>
+        <br><br>
+
+        <label for="manufacturer">Manufacturer:</label>
+        <input type="text" id="manufacturer">
+        <br><br>
+
+        <label for="capacity">Seating Capacity:</label>
+        <input type="number" id="capacity" min="1" required>
+        <br><br>
+
+        <label for="aircraftstatus">Status:</label>
+        <select id="aircraftstatus">
+            <option>Available</option>
+            <option>In Service</option>
+            <option>Under Maintenance</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Add Aircraft</button>
+    </form>
+
+    <h2>Aircraft List</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Aircraft ID</th>
+            <th>Model</th>
+            <th>Manufacturer</th>
+            <th>Capacity</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td>A101</td>
+            <td>A320</td>
+            <td>Airbus</td>
+            <td>180</td>
+            <td>Available</td>
+            <td>
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Routes and Airports</title>
+</head>
+<body>
+
+    <h1>Routes and Airports</h1>
+
+    <h2>Add Airport</h2>
+
+    <form>
+        <label for="airportname">Airport Name:</label>
+        <input type="text" id="airportname" required>
+        <br><br>
+
+        <label for="airportcode">Airport Code:</label>
+        <input type="text" id="airportcode" placeholder="Example: DEL" required>
+        <br><br>
+
+        <label for="city">City:</label>
+        <input type="text" id="city" required>
+        <br><br>
+
+        <label for="country">Country:</label>
+        <input type="text" id="country" required>
+        <br><br>
+
+        <button type="submit">Add Airport</button>
+    </form>
+
+    <h2>Airport List</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Airport Code</th>
+            <th>Airport Name</th>
+            <th>City</th>
+            <th>Country</th>
+        </tr>
+        <tr>
+            <td>DEL</td>
+            <td>Indira Gandhi International Airport</td>
+            <td>Delhi</td>
+            <td>India</td>
+        </tr>
+        <tr>
+            <td>BOM</td>
+            <td>Chhatrapati Shivaji Maharaj International Airport</td>
+            <td>Mumbai</td>
+            <td>India</td>
+        </tr>
+    </table>
+
+    <h2>Available Routes</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Route ID</th>
+            <th>Departure</th>
+            <th>Destination</th>
+            <th>Distance (km)</th>
+        </tr>
+        <tr>
+            <td>R101</td>
+            <td>Delhi</td>
+            <td>Mumbai</td>
+            <td>1148</td>
+        </tr>
+    </table>
+
+</body>
+</html>

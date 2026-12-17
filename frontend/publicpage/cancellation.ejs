@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancel Booking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="page-header-inner">
+            <h1>Cancel Flight Booking</h1>
+            <p class="page-subtitle">Review booking details and submit your cancellation request</p>
+        </div>
+    </header>
+<main>
+    <section class="card">
+        <h2>Booking Details</h2>
+        <div class="info-grid">
+            <div class="info-box"><span class="label">Booking ID</span><span class="value"><%= booking.bookingId %></span></div>
+            <div class="info-box"><span class="label">Flight Number</span><span class="value"><%= booking.flight.flightNumber %></span></div>
+            <div class="info-box"><span class="label">Route</span><span class="value"><%= booking.flight.from %> - <%= booking.flight.to %></span></div>
+            <div class="info-box"><span class="label">Travel Date</span><span class="value"><%= fmtDate(booking.flight.departureTime) %></span></div>
+            <div class="info-box"><span class="label">Ticket Amount</span><span class="value"><%= fmtINR(booking.amount) %></span></div>
+            <div class="info-box"><span class="label">Status</span><span class="value"><%= booking.status %></span></div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Cancellation Details</h2>
+
+        <% if (booking.status !== "Confirmed") { %>
+            <p>This booking is <strong><%= booking.status %></strong> and can't be cancelled.</p>
+            <a href="/api/bookings" class="btn">Back to My Bookings</a>
+        <% } else { %>
+            <form action="/cancellation/<%= booking._id %>" method="post" class="form-stack"
+                  onsubmit="return confirm('Cancel booking <%= booking.bookingId %>? This cannot be undone.')">
+
+                <div class="form-group">
+                    <label for="reason">Reason for Cancellation</label>
+                    <select id="reason" name="reason" required>
+                        <option>Change in Travel Plans</option>
+                        <option>Personal Reasons</option>
+                        <option>Flight Change</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Additional Comments</label>
+                    <textarea id="comments" name="comments" rows="4"></textarea>
+                </div>
+
+                <div class="action-row">
+                    <button type="submit" class="btn-danger">Submit Cancellation</button>
+                    <a href="/api/bookings" class="table-link">Keep my booking</a>
+                </div>
+            </form>
+        <% } %>
+    </section>
+</main>
+
+</body>
+</html>
